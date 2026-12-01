@@ -107,7 +107,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -128,6 +128,7 @@ MonoBehaviour:
   spawnArea: {fileID: 0}
   speed: 0.25
   playerDetectionRange: 1.5
+  rotationSpeed: 0
   targetPosition: {x: 0, y: 0, z: 0}
   isGrounded: 0
   isFlying: 0

@@ -3,10 +3,16 @@ using UnityEngine;
 public class DragonMovement : MonoBehaviour
 {
     public Transform spawnArea;
+
+    [Space]
+
     public float speed = 2;
     public float playerDetectionRange;
+    public float rotationSpeed;
 
     public Vector3 targetPosition;
+
+    [Space]
 
     public bool isGrounded;
     public bool isFlying;
@@ -23,11 +29,30 @@ public class DragonMovement : MonoBehaviour
 
     void Update()
     {
+        if (transform.position.y != 0.05 && isFlying == false)
+        {
+           transform.position =  new Vector3(transform.position.x, 0.05f, transform.position.y);
+        }
+
         transform.position = Vector3.MoveTowards(
             transform.position,
             targetPosition,
             speed * Time.deltaTime
         );
+
+        Vector3 direction = targetPosition - transform.position;
+        direction.y = 0;
+
+        if (direction.sqrMagnitude > 0.001f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+            transform.rotation = Quaternion.Slerp(
+                transform.rotation,
+                targetRotation,
+                rotationSpeed * Time.deltaTime
+            );
+        }
 
         if (Vector3.Distance(transform.position, targetPosition) < 0.1f)
         {
@@ -52,10 +77,16 @@ public class DragonMovement : MonoBehaviour
 
         Vector3 randomPosition = new Vector3(
             Random.Range(-halfSize.x, halfSize.x),
-            spawnArea.transform.position.y + 1.125f,
+            spawnArea.transform.position.y + 1.05f,
             Random.Range(-halfSize.z, halfSize.z)
         );
 
         targetPosition = spawnArea.position + randomPosition;
+
+        targetPosition = new Vector3(
+            (float)System.Math.Round(targetPosition.x, 2),
+            (float)System.Math.Round(targetPosition.y, 2),
+            (float)System.Math.Round(targetPosition.z, 2)
+        );
     }
 }

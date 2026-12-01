@@ -579,7 +579,6 @@ MonoBehaviour:
   dragonSpawnRate: 5
   dragonPrefabs:
   - {fileID: 8521208344290007131, guid: 13dc293cbfd68ae499d286cf38adb77c, type: 3}
-  - {fileID: 8521208344290007131, guid: 13dc293cbfd68ae499d286cf38adb77c, type: 3}
   spawnPlaces:
   - {fileID: 57730817}
   - {fileID: 1989497410}
