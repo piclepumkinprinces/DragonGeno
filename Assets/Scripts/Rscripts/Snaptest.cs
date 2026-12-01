@@ -1,56 +1,58 @@
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
-public class SnapBackToBack : MonoBehaviour
+public class SimpleSnapBack : MonoBehaviour
 {
-    private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable grabInteractable;
+    private XRGrabInteractable grabInteractable;
     private Rigidbody rb;
-    
-    [Header("Back Target")]
-    public Transform backSocketTransform; 
+    private BoxCollider boxCollider;
 
-    void Awake()
+    [Header("Assign Your Transforms Here")]
+    public Transform handHandleTransform;
+    public Transform backSocketTransform;
+
+    void Start()
     {
-        grabInteractable = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
+        grabInteractable = GetComponent<XRGrabInteractable>();
         rb = GetComponent<Rigidbody>();
+        boxCollider = GetComponent<BoxCollider>();
+
+        transform.SetParent(backSocketTransform);
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
+
+        rb.isKinematic = true;
+        rb.useGravity = false;
+
+        if (boxCollider != null) boxCollider.enabled = true;
     }
 
-    void OnEnable()
+    void Update()
     {
-        grabInteractable.selectExited.AddListener(OnReleased);
-        grabInteractable.selectEntered.AddListener(OnGrabbed);
-    }
+        bool isBeingHeld = grabInteractable.isSelected;
 
-    void OnDisable()
-    {
-        grabInteractable.selectExited.RemoveListener(OnReleased);
-        grabInteractable.selectEntered.RemoveListener(OnGrabbed);
-    }
-
-    void OnReleased(SelectExitEventArgs args)
-    {
-        if (backSocketTransform != null)
+        if (!isBeingHeld)
         {
-            // Parent to the back so it moves with the player's body
             transform.SetParent(backSocketTransform);
-
-            // Snap local position and rotation to zero relative to the back socket
             transform.localPosition = Vector3.zero;
             transform.localRotation = Quaternion.identity;
 
-            // Lock physics so gravity doesn't pull it down
             rb.isKinematic = true;
             rb.useGravity = false;
+
+            if (boxCollider != null) boxCollider.enabled = true;
         }
-    }
+        else
+        {
+            transform.SetParent(handHandleTransform);
+            transform.localPosition = Vector3.zero;
+            transform.localRotation = Quaternion.identity;
 
-    void OnGrabbed(SelectEnterEventArgs args)
-    {
-        // Unparent when grabbed so it can follow the hand freely
-        transform.SetParent(null);
+            rb.isKinematic = true;
+            rb.useGravity = false;
 
-        // Re-enable physics
-        rb.isKinematic = false;
-        rb.useGravity = true;
+            if (boxCollider != null) boxCollider.enabled = false;
+        }
     }
 }
