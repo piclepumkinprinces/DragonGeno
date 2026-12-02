@@ -25,15 +25,15 @@ public class DragonMovement : MonoBehaviour
         SetRandomTarget();
 
         player = Camera.main;
+
+        if (transform.position.y != 0.05 && isFlying == false)
+        {
+            transform.position = new Vector3(transform.position.x, 0.05f, transform.position.y);
+        }
     }
 
     void Update()
     {
-        if (transform.position.y != 0.05 && isFlying == false)
-        {
-           transform.position =  new Vector3(transform.position.x, 0.05f, transform.position.y);
-        }
-
         transform.position = Vector3.MoveTowards(
             transform.position,
             targetPosition,
@@ -73,11 +73,20 @@ public class DragonMovement : MonoBehaviour
 
     void SetRandomTarget()
     {
+        if (Random.Range(0, 2) == 1)
+        {
+            isFlying = true;
+        }
+        else
+        {
+            isFlying = false;
+        }
+
         Vector3 halfSize = spawnArea.lossyScale / 2f;
 
         Vector3 randomPosition = new Vector3(
             Random.Range(-halfSize.x, halfSize.x),
-            spawnArea.transform.position.y + 1.05f,
+            isFlying ? spawnArea.transform.position.y + 3.05f : spawnArea.transform.position.y + 1.05f,
             Random.Range(-halfSize.z, halfSize.z)
         );
 
