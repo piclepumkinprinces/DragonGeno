@@ -316,7 +316,7 @@ GameObject:
   m_Component:
   - component: {fileID: 160483411}
   m_Layer: 0
-  m_Name: HandHandle
+  m_Name: RHandHandle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1346,6 +1346,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 499924624}
   m_CullTransparentMesh: 1
+--- !u!114 &534309871 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 800959929368219206, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+  m_PrefabInstance: {fileID: 1894371322}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42f957d940125834ea2f5c1a9e80ebe5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimpleSnapBack
 --- !u!1 &551812635
 GameObject:
   m_ObjectHideFlags: 0
@@ -1554,7 +1565,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 625626037}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 2.68}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -2051,6 +2062,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7917674758326848202, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       insertIndex: -1
       addedObject: {fileID: 625626038}
+    - targetCorrespondingSourceObject: {fileID: 7917674758919744168, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1142907599}
     - targetCorrespondingSourceObject: {fileID: 7917674758240283209, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       insertIndex: -1
       addedObject: {fileID: 160483411}
@@ -3224,6 +3238,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1097478201}
   m_CullTransparentMesh: 1
+--- !u!1 &1142907598
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1142907599}
+  m_Layer: 0
+  m_Name: LHandHandle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1142907599
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142907598}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.5, y: -0.5, z: -0.5, w: 0.5}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1538350969}
+  m_LocalEulerAnglesHint: {x: -90, y: -90, z: 0}
 --- !u!1 &1319273448
 GameObject:
   m_ObjectHideFlags: 0
@@ -3544,6 +3589,11 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: -20}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!4 &1538350969 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7917674758919744168, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+  m_PrefabInstance: {fileID: 655389054}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1558610024
 GameObject:
   m_ObjectHideFlags: 0
@@ -3739,6 +3789,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 800959929368219206, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 800959929368219206, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
       propertyPath: backSocketTransform
       value: 
       objectReference: {fileID: 625626038}
@@ -3746,9 +3800,65 @@ PrefabInstance:
       propertyPath: handHandleTransform
       value: 
       objectReference: {fileID: 160483411}
+    - target: {fileID: 800959929368219206, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+      propertyPath: leftHandHandleTransform
+      value: 
+      objectReference: {fileID: 1142907599}
+    - target: {fileID: 800959929368219206, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+      propertyPath: rightHandHandleTransform
+      value: 
+      objectReference: {fileID: 160483411}
     - target: {fileID: 5966787646091391768, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
       propertyPath: m_Name
       value: basic_gun
+      objectReference: {fileID: 0}
+    - target: {fileID: 6078963853449306569, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+      propertyPath: snaptest
+      value: 
+      objectReference: {fileID: 534309871}
+    - target: {fileID: 6078963853449306569, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6078963853449306569, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+      propertyPath: leftShootAction.m_Action.m_Name
+      value: Left Shoot
+      objectReference: {fileID: 0}
+    - target: {fileID: 6078963853449306569, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+      propertyPath: rightShootAction.m_Action.m_Name
+      value: Right Shoot
+      objectReference: {fileID: 0}
+    - target: {fileID: 6078963853449306569, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+      propertyPath: leftShootAction.m_Action.m_SingletonActionBindings.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6078963853449306569, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+      propertyPath: rightShootAction.m_Action.m_SingletonActionBindings.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6078963853449306569, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+      propertyPath: leftShootAction.m_Action.m_SingletonActionBindings.Array.data[0].m_Id
+      value: afdfbef3-df59-432a-955a-28e696ce653f
+      objectReference: {fileID: 0}
+    - target: {fileID: 6078963853449306569, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+      propertyPath: rightShootAction.m_Action.m_SingletonActionBindings.Array.data[0].m_Id
+      value: 68e5115e-2b56-422a-b7ee-8d0aaf9eb7f8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6078963853449306569, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+      propertyPath: leftShootAction.m_Action.m_SingletonActionBindings.Array.data[0].m_Path
+      value: <XRController>{LeftHand}/{Trigger}
+      objectReference: {fileID: 0}
+    - target: {fileID: 6078963853449306569, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+      propertyPath: rightShootAction.m_Action.m_SingletonActionBindings.Array.data[0].m_Path
+      value: <XRController>{RightHand}/{Trigger}
+      objectReference: {fileID: 0}
+    - target: {fileID: 6078963853449306569, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+      propertyPath: leftShootAction.m_Action.m_SingletonActionBindings.Array.data[0].m_Action
+      value: Left Shoot
+      objectReference: {fileID: 0}
+    - target: {fileID: 6078963853449306569, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
+      propertyPath: rightShootAction.m_Action.m_SingletonActionBindings.Array.data[0].m_Action
+      value: Right Shoot
       objectReference: {fileID: 0}
     - target: {fileID: 6450730733463349666, guid: eb5d4682fbd8bba40869adad72ce8f30, type: 3}
       propertyPath: m_LocalPosition.x
