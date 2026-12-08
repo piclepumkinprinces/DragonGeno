@@ -141,4 +141,22 @@ public class DragonMovement : MonoBehaviour
             }
         }
     }
+
+    public void Die()
+    {
+        if (isFlying)
+        {
+
+        }
+
+        if (isSprinting)
+        {
+
+        }
+
+        if (isGrounded)
+        {
+
+        }
+    }
 }
