@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -13,8 +14,19 @@ public class DoublehandSnaptest : MonoBehaviour
     [Header("Handles")]
     public Transform rightHandHandleTransform;
     public Transform leftHandHandleTransform;
+    public Transform secondHandHandleTransform;
     public Transform backSocketTransform;
-    public bool inRighthand, inLefthand;
+
+    [Header("Hand State")]
+    public bool inRighthand;
+    public bool inLefthand;
+    public bool isTwoHanded;
+
+    private Transform primaryHandHandle;
+    private Transform secondaryHandTarget;
+    private Vector3 originalSecondaryLocalPos;
+    private Quaternion originalSecondaryLocalRot;
+    private bool hasSavedSecondaryPose;
 
     void Start()
     {
@@ -22,6 +34,12 @@ public class DoublehandSnaptest : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         boxCollider = GetComponent<BoxCollider>();
         snapOffset = GetComponent<SnapOffset>();
+
+        // Ensure multiple interactors can select the gun if using XRI multi-select
+        if (grabInteractable != null)
+        {
+            grabInteractable.selectMode = InteractableSelectMode.Multiple;
+        }
 
         ApplySnap(
             backSocketTransform,
@@ -41,8 +59,11 @@ public class DoublehandSnaptest : MonoBehaviour
 
         if (!isBeingHeld)
         {
+            RestoreSecondaryHand();
             inRighthand = false;
             inLefthand = false;
+            isTwoHanded = false;
+            primaryHandHandle = null;
 
             ApplySnap(
                 backSocketTransform,
@@ -57,15 +78,14 @@ public class DoublehandSnaptest : MonoBehaviour
         }
         else
         {
-            UpdateHandBools();
-            Transform targetHandle = GetActiveHandHandle();
+            UpdateHandStates();
 
             Vector3 posOffset = Vector3.zero;
             Vector3 rotOffset = Vector3.zero;
 
-            if (snapOffset != null)
+            if (snapOffset != null && primaryHandHandle != null)
             {
-                if (inLefthand)
+                if (primaryHandHandle == leftHandHandleTransform)
                 {
                     posOffset = snapOffset.leftHandPositionOffset;
                     rotOffset = snapOffset.leftHandRotationOffset;
@@ -77,7 +97,19 @@ public class DoublehandSnaptest : MonoBehaviour
                 }
             }
 
-            ApplySnap(targetHandle, posOffset, rotOffset);
+            if (primaryHandHandle != null)
+            {
+                ApplySnap(primaryHandHandle, posOffset, rotOffset);
+            }
+
+            if (isTwoHanded)
+            {
+                SnapSecondaryHandToHandle();
+            }
+            else
+            {
+                RestoreSecondaryHand();
+            }
 
             rb.isKinematic = true;
             rb.useGravity = false;
@@ -88,50 +120,122 @@ public class DoublehandSnaptest : MonoBehaviour
 
     private void ApplySnap(Transform targetParent, Vector3 posOffset, Vector3 rotOffset)
     {
+        if (targetParent == null) return;
+
         transform.SetParent(targetParent);
         transform.localPosition = posOffset;
         transform.localRotation = Quaternion.Euler(rotOffset);
     }
 
-    private void UpdateHandBools()
+    private void UpdateHandStates()
     {
         inRighthand = false;
         inLefthand = false;
 
-        foreach (IXRSelectInteractor interactor in grabInteractable.interactorsSelecting)
+        IReadOnlyList<IXRSelectInteractor> selecting = grabInteractable.interactorsSelecting;
+
+        foreach (IXRSelectInteractor interactor in selecting)
         {
-            string interactorName = interactor.transform.name.ToLower();
-            string parentName = interactor.transform.parent != null
-                ? interactor.transform.parent.name.ToLower()
-                : "";
-
-            if (interactorName.Contains("left") || parentName.Contains("left"))
-            {
+            if (IsLeftInteractor(interactor))
                 inLefthand = true;
-                return;
-            }
-
-            if (interactorName.Contains("right") || parentName.Contains("right"))
-            {
+            else if (IsRightInteractor(interactor))
                 inRighthand = true;
-                return;
+        }
+
+        isTwoHanded = inRighthand && inLefthand && selecting.Count >= 2;
+
+        // First interactor in list is treated as the primary hand
+        if (selecting.Count > 0)
+        {
+            if (IsLeftInteractor(selecting[0]))
+                primaryHandHandle = leftHandHandleTransform != null ? leftHandHandleTransform : rightHandHandleTransform;
+            else if (IsRightInteractor(selecting[0]))
+                primaryHandHandle = rightHandHandleTransform != null ? rightHandHandleTransform : leftHandHandleTransform;
+            else
+                primaryHandHandle = rightHandHandleTransform != null ? rightHandHandleTransform : leftHandHandleTransform;
+        }
+    }
+
+    private void SnapSecondaryHandToHandle()
+    {
+        if (secondHandHandleTransform == null) return;
+
+        IReadOnlyList<IXRSelectInteractor> selecting = grabInteractable.interactorsSelecting;
+        if (selecting.Count < 2) return;
+
+        IXRSelectInteractor secondInteractor = selecting[1];
+        Transform targetToMove = GetHandVisualOrAttachTransform(secondInteractor);
+        if (targetToMove == null) return;
+
+        if (secondaryHandTarget != targetToMove)
+        {
+            RestoreSecondaryHand();
+            secondaryHandTarget = targetToMove;
+            originalSecondaryLocalPos = secondaryHandTarget.localPosition;
+            originalSecondaryLocalRot = secondaryHandTarget.localRotation;
+            hasSavedSecondaryPose = true;
+        }
+
+        secondaryHandTarget.position = secondHandHandleTransform.position;
+        secondaryHandTarget.rotation = secondHandHandleTransform.rotation;
+    }
+
+    private void RestoreSecondaryHand()
+    {
+        if (hasSavedSecondaryPose && secondaryHandTarget != null)
+        {
+            secondaryHandTarget.localPosition = originalSecondaryLocalPos;
+            secondaryHandTarget.localRotation = originalSecondaryLocalRot;
+        }
+
+        secondaryHandTarget = null;
+        hasSavedSecondaryPose = false;
+    }
+
+    private Transform GetHandVisualOrAttachTransform(IXRSelectInteractor interactor)
+    {
+        if (interactor == null) return null;
+
+        // Prefer child hand mesh / model if present under controller/interactor, otherwise attach/interactor transform
+        foreach (Transform child in interactor.transform)
+        {
+            string childName = child.name.ToLower();
+            if (childName.Contains("hand") || childName.Contains("model") || childName.Contains("mesh"))
+            {
+                return child;
             }
         }
 
-        if (rightHandHandleTransform != null)
-            inRighthand = true;
-        else if (leftHandHandleTransform != null)
-            inLefthand = true;
+        if (interactor.transform.parent != null)
+        {
+            foreach (Transform sibling in interactor.transform.parent)
+            {
+                string siblingName = sibling.name.ToLower();
+                if (siblingName.Contains("hand") || siblingName.Contains("model") || siblingName.Contains("mesh"))
+                {
+                    return sibling;
+                }
+            }
+        }
+
+        return interactor.transform;
     }
 
-    private Transform GetActiveHandHandle()
+    private bool IsLeftInteractor(IXRSelectInteractor interactor)
     {
-        if (inLefthand && leftHandHandleTransform != null)
-            return leftHandHandleTransform;
+        string interactorName = interactor.transform.name.ToLower();
+        string parentName = interactor.transform.parent != null
+            ? interactor.transform.parent.name.ToLower()
+            : "";
+        return interactorName.Contains("left") || parentName.Contains("left");
+    }
 
-        if (inRighthand && rightHandHandleTransform != null)
-            return rightHandHandleTransform;
-
-        return rightHandHandleTransform != null ? rightHandHandleTransform : leftHandHandleTransform;
+    private bool IsRightInteractor(IXRSelectInteractor interactor)
+    {
+        string interactorName = interactor.transform.name.ToLower();
+        string parentName = interactor.transform.parent != null
+            ? interactor.transform.parent.name.ToLower()
+            : "";
+        return interactorName.Contains("right") || parentName.Contains("right");
     }
 }

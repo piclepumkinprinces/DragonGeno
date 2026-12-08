@@ -144,7 +144,7 @@ Transform:
   m_GameObject: {fileID: 61815605}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: 0, y: -1, z: -2}
+  m_LocalPosition: {x: -0.073, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3000,7 +3000,7 @@ Transform:
   m_GameObject: {fileID: 940087029}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: 0, y: -1, z: -2}
+  m_LocalPosition: {x: -0.452, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4628,9 +4628,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoublehandSnaptest
   rightHandHandleTransform: {fileID: 160483411}
   leftHandHandleTransform: {fileID: 1142907599}
+  secondHandHandleTransform: {fileID: 940087030}
   backSocketTransform: {fileID: 625626038}
   inRighthand: 0
   inLefthand: 0
+  isTwoHanded: 0
 --- !u!114 &2125317298
 MonoBehaviour:
   m_ObjectHideFlags: 0
