@@ -3,29 +3,55 @@ using UnityEngine.InputSystem;
 
 public class VRShoot : MonoBehaviour
 {
-    public InputActionProperty shootAction;
+    [Header("VR Input")]
+    public InputActionProperty leftShootAction;
+    public InputActionProperty rightShootAction;
+
+    [Header("Hold State")]
+    public Snaptest snaptest;
+
+    [Header("Projectile")]
     public GameObject bulletPrefab;
     public Transform firePoint;
 
     void OnEnable()
     {
-        if (shootAction.action != null)
+        if (leftShootAction.action != null)
         {
-            shootAction.action.Enable();
+            leftShootAction.action.Enable();
+        }
+
+        if (rightShootAction.action != null)
+        {
+            rightShootAction.action.Enable();
         }
     }
 
     void OnDisable()
     {
-        if (shootAction.action != null)
+        if (leftShootAction.action != null)
         {
-            shootAction.action.Disable();
+            leftShootAction.action.Disable();
+        }
+
+        if (rightShootAction.action != null)
+        {
+            rightShootAction.action.Disable();
         }
     }
 
     void Update()
     {
-        if (shootAction.action != null && shootAction.action.WasPressedThisFrame())
+        if (snaptest == null) return;
+
+        bool leftPressed = leftShootAction.action != null && leftShootAction.action.WasPressedThisFrame();
+        bool rightPressed = rightShootAction.action != null && rightShootAction.action.WasPressedThisFrame();
+
+        if (leftPressed && snaptest.inLefthand)
+        {
+            Shoot();
+        }
+        else if (rightPressed && snaptest.inRighthand)
         {
             Shoot();
         }
