@@ -8,6 +8,7 @@ public class Snaptest : MonoBehaviour
     private XRGrabInteractable grabInteractable;
     private Rigidbody rb;
     private BoxCollider boxCollider;
+    private SnapOffset snapOffset;
 
     [Header("Handles")]
     public Transform rightHandHandleTransform;
@@ -20,10 +21,13 @@ public class Snaptest : MonoBehaviour
         grabInteractable = GetComponent<XRGrabInteractable>();
         rb = GetComponent<Rigidbody>();
         boxCollider = GetComponent<BoxCollider>();
+        snapOffset = GetComponent<SnapOffset>();
 
-        transform.SetParent(backSocketTransform);
-        transform.localPosition = Vector3.zero;
-        transform.localRotation = Quaternion.identity;
+        ApplySnap(
+            backSocketTransform,
+            snapOffset != null ? snapOffset.backSocketPositionOffset : Vector3.zero,
+            snapOffset != null ? snapOffset.backSocketRotationOffset : Vector3.zero
+        );
 
         rb.isKinematic = true;
         rb.useGravity = false;
@@ -40,9 +44,11 @@ public class Snaptest : MonoBehaviour
             inRighthand = false;
             inLefthand = false;
 
-            transform.SetParent(backSocketTransform);
-            transform.localPosition = Vector3.zero;
-            transform.localRotation = Quaternion.identity;
+            ApplySnap(
+                backSocketTransform,
+                snapOffset != null ? snapOffset.backSocketPositionOffset : Vector3.zero,
+                snapOffset != null ? snapOffset.backSocketRotationOffset : Vector3.zero
+            );
 
             rb.isKinematic = true;
             rb.useGravity = false;
@@ -54,15 +60,37 @@ public class Snaptest : MonoBehaviour
             UpdateHandBools();
             Transform targetHandle = GetActiveHandHandle();
 
-            transform.SetParent(targetHandle);
-            transform.localPosition = Vector3.zero;
-            transform.localRotation = Quaternion.identity;
+            Vector3 posOffset = Vector3.zero;
+            Vector3 rotOffset = Vector3.zero;
+
+            if (snapOffset != null)
+            {
+                if (inLefthand)
+                {
+                    posOffset = snapOffset.leftHandPositionOffset;
+                    rotOffset = snapOffset.leftHandRotationOffset;
+                }
+                else
+                {
+                    posOffset = snapOffset.rightHandPositionOffset;
+                    rotOffset = snapOffset.rightHandRotationOffset;
+                }
+            }
+
+            ApplySnap(targetHandle, posOffset, rotOffset);
 
             rb.isKinematic = true;
             rb.useGravity = false;
 
             if (boxCollider != null) boxCollider.enabled = false;
         }
+    }
+
+    private void ApplySnap(Transform targetParent, Vector3 posOffset, Vector3 rotOffset)
+    {
+        transform.SetParent(targetParent);
+        transform.localPosition = posOffset;
+        transform.localRotation = Quaternion.Euler(rotOffset);
     }
 
     private void UpdateHandBools()
@@ -90,7 +118,6 @@ public class Snaptest : MonoBehaviour
             }
         }
 
-        // Fallback if controller names don't contain "left" or "right"
         if (rightHandHandleTransform != null)
             inRighthand = true;
         else if (leftHandHandleTransform != null)

@@ -601,27 +601,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e50b8effa267456498b168f722b5fa95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VRShoot
-  shootAction:
+  leftShootAction:
     m_UseReference: 0
     m_Action:
-      m_Name: Shoot
+      m_Name: Left Shoot
       m_Type: 0
       m_ExpectedControlType: 
-      m_Id: 38c7583e-f68e-468a-a350-7e620e748582
+      m_Id: efc8d112-7979-4120-80bf-5b051960c733
       m_Processors: 
       m_Interactions: 
-      m_SingletonActionBindings:
-      - m_Name: 
-        m_Id: 63b9ab54-cbea-49c3-b4e0-54d3b345e6d1
-        m_Path: <XRController>{RightHand}/{Trigger}
-        m_Interactions: 
-        m_Processors: 
-        m_Groups: 
-        m_Action: Shoot
-        m_Flags: 0
+      m_SingletonActionBindings: []
       m_Flags: 0
       m_Priority: 0
     m_Reference: {fileID: 0}
+  rightShootAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Right Shoot
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: c0238613-7249-4623-9853-5529a372a79b
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: 0}
+  snaptest: {fileID: 0}
   bulletPrefab: {fileID: 8530668088896656878, guid: 8422496e109b7344983b6dc6935c3d67, type: 3}
   firePoint: {fileID: 6807008839023964062}
 --- !u!114 &800959929368219206
@@ -636,7 +642,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42f957d940125834ea2f5c1a9e80ebe5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimpleSnapBack
-  handHandleTransform: {fileID: 0}
+  inRighthand: 0
+  inLefthand: 0
+  rightHandHandleTransform: {fileID: 0}
+  leftHandHandleTransform: {fileID: 0}
   backSocketTransform: {fileID: 0}
 --- !u!65 &6320173186982146129
 BoxCollider:
