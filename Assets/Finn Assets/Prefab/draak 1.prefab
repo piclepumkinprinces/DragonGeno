@@ -279,9 +279,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DragonMovement
   spawnArea: {fileID: 0}
   speed: 2
-  playerDetectionRange: 2
+  playerDetectionRange: 3
   rotationSpeed: 5
   targetPosition: {x: 0, y: 0, z: 0}
+  sprintTargetPosition: {x: 0, y: 0, z: 0}
+  sprintDirection: {x: 0, y: 0, z: 0}
   isGrounded: 0
   isFlying: 0
   isSprinting: 0
