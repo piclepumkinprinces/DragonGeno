@@ -266,7 +266,7 @@ MonoBehaviour:
   nameUi: 'Android XR: AR Anchor'
   version: 0.1.0
   featureIdInternal: com.unity.openxr.feature.arfoundation-androidxr-anchor
-  openxrExtensionStrings: XR_ANDROID_trackables
+  openxrExtensionStrings: XR_ANDROID_trackables XR_ANDROID_device_anchor_persistence
   company: Unity Technologies
   priority: 0
   targetOpenXRApiVersion: 
@@ -886,7 +886,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b7365b139f7aec43b23d26b7a48b5a6, type: 3}
   m_Name: MetaQuestTouchPlusControllerProfile Android
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.Features.Interactions.MetaQuestTouchPlusControllerProfile
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Meta Quest Touch Plus Controller Profile
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.metaquestplus
@@ -1290,18 +1290,8 @@ MonoBehaviour:
   features:
   - {fileID: 9012891248552172681}
   - {fileID: -1790044797263966989}
-  - {fileID: -1737491215403680808}
-  - {fileID: -2622512123726039042}
   - {fileID: -7337887801806333445}
-  - {fileID: 5319244354652879915}
-  - {fileID: 5043546063888071147}
-  - {fileID: -5189568719460182249}
   - {fileID: 7829512407431009159}
-  - {fileID: -1283488496936315546}
-  - {fileID: 4915191362507314196}
-  - {fileID: 3779503939709065616}
-  - {fileID: 629348456543348229}
-  - {fileID: -9099329273198904539}
   - {fileID: -4146322491701859650}
   - {fileID: -3097203179836902643}
   - {fileID: -9168451565236244429}
@@ -1656,7 +1646,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4b862ee14fb479fbfe5fffe655d3ed3, type: 3}
   m_Name: MetaQuestTouchProControllerProfile Android
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.Features.Interactions.MetaQuestTouchProControllerProfile
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Meta Quest Touch Pro Controller Profile
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.metaquestpro
@@ -2088,8 +2078,8 @@ MonoBehaviour:
   - {fileID: 7858803515290864841}
   - {fileID: -5650571603641082523}
   - {fileID: 6909812319016652613}
-  - {fileID: -1074717581909656380}
-  - {fileID: -861823674823149490}
+  - {fileID: -4167361849697373011}
+  - {fileID: -7284010802587059464}
   - {fileID: 8619951973266804895}
   - {fileID: 3682712281566352867}
   - {fileID: 3496827536052477689}
@@ -2100,7 +2090,7 @@ MonoBehaviour:
   - {fileID: 6594854167702901111}
   - {fileID: 6354683450413343038}
   - {fileID: 8054353081455728507}
-  - {fileID: 4957092521249647057}
+  - {fileID: 5136685763528982562}
   - {fileID: 7289313403209989105}
   - {fileID: -2232074574987171286}
   - {fileID: -5779445853290248119}
@@ -2414,7 +2404,7 @@ MonoBehaviour:
   nameUi: 'Android XR: AR Anchor'
   version: 0.1.0
   featureIdInternal: com.unity.openxr.feature.arfoundation-androidxr-anchor
-  openxrExtensionStrings: XR_ANDROID_trackables
+  openxrExtensionStrings: XR_ANDROID_trackables XR_ANDROID_device_anchor_persistence
   company: Unity Technologies
   priority: 0
   targetOpenXRApiVersion: 
