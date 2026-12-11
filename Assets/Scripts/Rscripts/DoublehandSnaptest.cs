@@ -11,11 +11,15 @@ public class DoublehandSnaptest : MonoBehaviour
     private BoxCollider boxCollider;
     private SnapOffset snapOffset;
 
-    [Header("Handles")]
+    [Header("Gun & Socket Handles")]
     public Transform rightHandHandleTransform;
     public Transform leftHandHandleTransform;
     public Transform secondHandHandleTransform;
     public Transform backSocketTransform;
+
+    [Header("Hand Visuals (Assign your hand meshes/models)")]
+    public Transform rightHandVisual;
+    public Transform leftHandVisual;
 
     [Header("Hand State")]
     public bool inRighthand;
@@ -35,7 +39,6 @@ public class DoublehandSnaptest : MonoBehaviour
         boxCollider = GetComponent<BoxCollider>();
         snapOffset = GetComponent<SnapOffset>();
 
-        // Ensure multiple interactors can select the gun if using XRI multi-select
         if (grabInteractable != null)
         {
             grabInteractable.selectMode = InteractableSelectMode.Multiple;
@@ -53,7 +56,7 @@ public class DoublehandSnaptest : MonoBehaviour
         if (boxCollider != null) boxCollider.enabled = true;
     }
 
-    void Update()
+    void LateUpdate()
     {
         bool isBeingHeld = grabInteractable.isSelected;
 
@@ -114,7 +117,8 @@ public class DoublehandSnaptest : MonoBehaviour
             rb.isKinematic = true;
             rb.useGravity = false;
 
-            if (boxCollider != null) boxCollider.enabled = false;
+            // Keep enabled so the second hand can still grab the gun
+            if (boxCollider != null) boxCollider.enabled = true;
         }
     }
 
@@ -144,7 +148,6 @@ public class DoublehandSnaptest : MonoBehaviour
 
         isTwoHanded = inRighthand && inLefthand && selecting.Count >= 2;
 
-        // First interactor in list is treated as the primary hand
         if (selecting.Count > 0)
         {
             if (IsLeftInteractor(selecting[0]))
@@ -164,7 +167,7 @@ public class DoublehandSnaptest : MonoBehaviour
         if (selecting.Count < 2) return;
 
         IXRSelectInteractor secondInteractor = selecting[1];
-        Transform targetToMove = GetHandVisualOrAttachTransform(secondInteractor);
+        Transform targetToMove = IsLeftInteractor(secondInteractor) ? leftHandVisual : rightHandVisual;
         if (targetToMove == null) return;
 
         if (secondaryHandTarget != targetToMove)
@@ -190,35 +193,6 @@ public class DoublehandSnaptest : MonoBehaviour
 
         secondaryHandTarget = null;
         hasSavedSecondaryPose = false;
-    }
-
-    private Transform GetHandVisualOrAttachTransform(IXRSelectInteractor interactor)
-    {
-        if (interactor == null) return null;
-
-        // Prefer child hand mesh / model if present under controller/interactor, otherwise attach/interactor transform
-        foreach (Transform child in interactor.transform)
-        {
-            string childName = child.name.ToLower();
-            if (childName.Contains("hand") || childName.Contains("model") || childName.Contains("mesh"))
-            {
-                return child;
-            }
-        }
-
-        if (interactor.transform.parent != null)
-        {
-            foreach (Transform sibling in interactor.transform.parent)
-            {
-                string siblingName = sibling.name.ToLower();
-                if (siblingName.Contains("hand") || siblingName.Contains("model") || siblingName.Contains("mesh"))
-                {
-                    return sibling;
-                }
-            }
-        }
-
-        return interactor.transform;
     }
 
     private bool IsLeftInteractor(IXRSelectInteractor interactor)
