@@ -4088,6 +4088,8 @@ MonoBehaviour:
   leftHandHandleTransform: {fileID: 1142907599}
   secondHandHandleTransform: {fileID: 940087030}
   backSocketTransform: {fileID: 625626038}
+  rightHandVisual: {fileID: 1538350969}
+  leftHandVisual: {fileID: 1001450576}
   inRighthand: 0
   inLefthand: 0
   isTwoHanded: 0
