@@ -2206,9 +2206,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4310576730228429011, guid: bd70007aef4f3be49b7d3b7160e8e9d0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2125317304}
-    - targetCorrespondingSourceObject: {fileID: 4310576730228429011, guid: bd70007aef4f3be49b7d3b7160e8e9d0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2125317305}
   m_SourcePrefab: {fileID: 100100000, guid: bd70007aef4f3be49b7d3b7160e8e9d0, type: 3}
 --- !u!1 &862376362
 GameObject:
@@ -4086,10 +4083,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoublehandSnaptest
   rightHandHandleTransform: {fileID: 160483411}
   leftHandHandleTransform: {fileID: 1142907599}
-  secondHandHandleTransform: {fileID: 940087030}
   backSocketTransform: {fileID: 625626038}
-  rightHandVisual: {fileID: 1538350969}
-  leftHandVisual: {fileID: 1001450576}
+  handle1: {fileID: 61815606}
+  handle2: {fileID: 940087030}
+  twoHandMidpointBlend: 0.5
   inRighthand: 0
   inLefthand: 0
   isTwoHanded: 0
@@ -4335,24 +4332,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.9499999, y: 0.15, z: 0.6}
   m_Center: {x: -0.25396776, y: -0.036031026, z: -0.000000014901161}
---- !u!114 &2125317305
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2125317296}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64e179edc8778094384894eaaf95b599, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SnapOffset
-  rightHandPositionOffset: {x: 0, y: 0, z: -0.1}
-  rightHandRotationOffset: {x: 0, y: 90, z: 0}
-  leftHandPositionOffset: {x: 0, y: 0, z: -0.1}
-  leftHandRotationOffset: {x: 0, y: 90, z: 0}
-  backSocketPositionOffset: {x: 0, y: 0, z: 0}
-  backSocketRotationOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &2128562910
 GameObject:
   m_ObjectHideFlags: 0

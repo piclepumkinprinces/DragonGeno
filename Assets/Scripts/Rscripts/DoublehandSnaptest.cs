@@ -11,15 +11,18 @@ public class DoublehandSnaptest : MonoBehaviour
     private BoxCollider boxCollider;
     private SnapOffset snapOffset;
 
-    [Header("Gun & Socket Handles")]
+    [Header("Single-Hand & Back Handles")]
     public Transform rightHandHandleTransform;
     public Transform leftHandHandleTransform;
-    public Transform secondHandHandleTransform;
     public Transform backSocketTransform;
 
-    [Header("Hand Visuals (Assign your hand meshes/models)")]
-    public Transform rightHandVisual;
-    public Transform leftHandVisual;
+    [Header("Two-Hand Crossbow Handles")]
+    public Transform handle1; // First hand grip on crossbow
+    public Transform handle2; // Second hand / foregrip on crossbow
+
+    [Header("Two-Hand Blend (0 = handle1, 0.5 = exact middle, 1 = handle2)")]
+    [Range(0f, 1f)]
+    public float twoHandMidpointBlend = 0.5f;
 
     [Header("Hand State")]
     public bool inRighthand;
@@ -27,10 +30,8 @@ public class DoublehandSnaptest : MonoBehaviour
     public bool isTwoHanded;
 
     private Transform primaryHandHandle;
-    private Transform secondaryHandTarget;
-    private Vector3 originalSecondaryLocalPos;
-    private Quaternion originalSecondaryLocalRot;
-    private bool hasSavedSecondaryPose;
+    private Transform firstHandInteractorTransform;
+    private Transform secondHandInteractorTransform;
 
     void Start()
     {
@@ -62,11 +63,12 @@ public class DoublehandSnaptest : MonoBehaviour
 
         if (!isBeingHeld)
         {
-            RestoreSecondaryHand();
             inRighthand = false;
             inLefthand = false;
             isTwoHanded = false;
             primaryHandHandle = null;
+            firstHandInteractorTransform = null;
+            secondHandInteractorTransform = null;
 
             ApplySnap(
                 backSocketTransform,
@@ -78,15 +80,22 @@ public class DoublehandSnaptest : MonoBehaviour
             rb.useGravity = false;
 
             if (boxCollider != null) boxCollider.enabled = true;
+            return;
         }
-        else
-        {
-            UpdateHandStates();
 
+        UpdateHandStates();
+
+        if (isTwoHanded && handle1 != null && handle2 != null &&
+            firstHandInteractorTransform != null && secondHandInteractorTransform != null)
+        {
+            ApplyTwoHandMidpointAndAim();
+        }
+        else if (primaryHandHandle != null)
+        {
             Vector3 posOffset = Vector3.zero;
             Vector3 rotOffset = Vector3.zero;
 
-            if (snapOffset != null && primaryHandHandle != null)
+            if (snapOffset != null)
             {
                 if (primaryHandHandle == leftHandHandleTransform)
                 {
@@ -100,26 +109,54 @@ public class DoublehandSnaptest : MonoBehaviour
                 }
             }
 
-            if (primaryHandHandle != null)
-            {
-                ApplySnap(primaryHandHandle, posOffset, rotOffset);
-            }
-
-            if (isTwoHanded)
-            {
-                SnapSecondaryHandToHandle();
-            }
-            else
-            {
-                RestoreSecondaryHand();
-            }
-
-            rb.isKinematic = true;
-            rb.useGravity = false;
-
-            // Keep enabled so the second hand can still grab the gun
-            if (boxCollider != null) boxCollider.enabled = true;
+            ApplySnap(primaryHandHandle, posOffset, rotOffset);
         }
+
+        rb.isKinematic = true;
+        rb.useGravity = false;
+
+        // Keep collider enabled so the second hand can always select the crossbow
+        if (boxCollider != null) boxCollider.enabled = true;
+    }
+
+    private void ApplyTwoHandMidpointAndAim()
+    {
+        // Unparent while positioning in world space from both hands
+        transform.SetParent(null);
+
+        Vector3 handPos1 = firstHandInteractorTransform.position;
+        Vector3 handPos2 = secondHandInteractorTransform.position;
+
+        // Desired world position between the two hands
+        Vector3 desiredPivotWorldPos = Vector3.Lerp(handPos1, handPos2, twoHandMidpointBlend);
+
+        // Direction from hand 1 to hand 2 gives the two-handed aim line
+        Vector3 aimDir = handPos2 - handPos1;
+        if (aimDir.sqrMagnitude < 0.0001f)
+        {
+            aimDir = firstHandInteractorTransform.forward;
+        }
+        aimDir.Normalize();
+
+        // Vector from handle1 to handle2 in the crossbow's local space
+        Vector3 localHandleDelta = handle2.localPosition - handle1.localPosition;
+        if (localHandleDelta.sqrMagnitude < 0.0001f)
+        {
+            localHandleDelta = Vector3.forward;
+        }
+
+        // Rotate crossbow so its handle1->handle2 axis aligns with hand1->hand2
+        Quaternion aimRotation = Quaternion.FromToRotation(localHandleDelta.normalized, aimDir);
+
+        // Blend roll/twist with the primary hand so the crossbow doesn't spin unexpectedly
+        Vector3 primaryUp = firstHandInteractorTransform.up;
+        Quaternion twistAlign = Quaternion.LookRotation(aimDir, primaryUp);
+        transform.rotation = Quaternion.Slerp(aimRotation, twistAlign, 0.35f);
+
+        // Place the blended point between handle1 and handle2 at desiredPivotWorldPos
+        Vector3 localBlendedHandlePos = Vector3.Lerp(handle1.localPosition, handle2.localPosition, twoHandMidpointBlend);
+        Vector3 worldBlendedHandleOffset = transform.TransformVector(localBlendedHandlePos);
+        transform.position = desiredPivotWorldPos - worldBlendedHandleOffset;
     }
 
     private void ApplySnap(Transform targetParent, Vector3 posOffset, Vector3 rotOffset)
@@ -135,6 +172,8 @@ public class DoublehandSnaptest : MonoBehaviour
     {
         inRighthand = false;
         inLefthand = false;
+        firstHandInteractorTransform = null;
+        secondHandInteractorTransform = null;
 
         IReadOnlyList<IXRSelectInteractor> selecting = grabInteractable.interactorsSelecting;
 
@@ -146,7 +185,17 @@ public class DoublehandSnaptest : MonoBehaviour
                 inRighthand = true;
         }
 
-        isTwoHanded = inRighthand && inLefthand && selecting.Count >= 2;
+        if (selecting.Count >= 1)
+        {
+            firstHandInteractorTransform = selecting[0].transform;
+        }
+
+        if (selecting.Count >= 2)
+        {
+            secondHandInteractorTransform = selecting[1].transform;
+        }
+
+        isTwoHanded = selecting.Count >= 2;
 
         if (selecting.Count > 0)
         {
@@ -157,42 +206,6 @@ public class DoublehandSnaptest : MonoBehaviour
             else
                 primaryHandHandle = rightHandHandleTransform != null ? rightHandHandleTransform : leftHandHandleTransform;
         }
-    }
-
-    private void SnapSecondaryHandToHandle()
-    {
-        if (secondHandHandleTransform == null) return;
-
-        IReadOnlyList<IXRSelectInteractor> selecting = grabInteractable.interactorsSelecting;
-        if (selecting.Count < 2) return;
-
-        IXRSelectInteractor secondInteractor = selecting[1];
-        Transform targetToMove = IsLeftInteractor(secondInteractor) ? leftHandVisual : rightHandVisual;
-        if (targetToMove == null) return;
-
-        if (secondaryHandTarget != targetToMove)
-        {
-            RestoreSecondaryHand();
-            secondaryHandTarget = targetToMove;
-            originalSecondaryLocalPos = secondaryHandTarget.localPosition;
-            originalSecondaryLocalRot = secondaryHandTarget.localRotation;
-            hasSavedSecondaryPose = true;
-        }
-
-        secondaryHandTarget.position = secondHandHandleTransform.position;
-        secondaryHandTarget.rotation = secondHandHandleTransform.rotation;
-    }
-
-    private void RestoreSecondaryHand()
-    {
-        if (hasSavedSecondaryPose && secondaryHandTarget != null)
-        {
-            secondaryHandTarget.localPosition = originalSecondaryLocalPos;
-            secondaryHandTarget.localRotation = originalSecondaryLocalRot;
-        }
-
-        secondaryHandTarget = null;
-        hasSavedSecondaryPose = false;
     }
 
     private bool IsLeftInteractor(IXRSelectInteractor interactor)
