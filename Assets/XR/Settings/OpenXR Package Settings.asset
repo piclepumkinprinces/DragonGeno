@@ -1335,7 +1335,7 @@ MonoBehaviour:
   - {fileID: 9012891248552172681}
   - {fileID: -1790044797263966989}
   - {fileID: -8104279879980209372}
-  - {fileID: 7939238618776229243}
+  - {fileID: 7924740223032202093}
   - {fileID: -7337887801806333445}
   - {fileID: 5319244354652879915}
   - {fileID: 5043546063888071147}
@@ -2133,7 +2133,7 @@ MonoBehaviour:
   - {fileID: -5650571603641082523}
   - {fileID: 6909812319016652613}
   - {fileID: -1737491215403680808}
-  - {fileID: -2622512123726039042}
+  - {fileID: -861823674823149490}
   - {fileID: 8619951973266804895}
   - {fileID: 3682712281566352867}
   - {fileID: 3496827536052477689}
@@ -2144,7 +2144,7 @@ MonoBehaviour:
   - {fileID: 6594854167702901111}
   - {fileID: 6354683450413343038}
   - {fileID: 8054353081455728507}
-  - {fileID: -9099329273198904539}
+  - {fileID: 4957092521249647057}
   - {fileID: 7289313403209989105}
   - {fileID: -2232074574987171286}
   - {fileID: -5779445853290248119}
@@ -2351,7 +2351,7 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
---- !u!114 &7939238618776229243
+--- !u!114 &7924740223032202093
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2362,6 +2362,32 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 90ae1e8c3c7a542bba339faf2e771c5a, type: 3}
   m_Name: AndroidXRSupportFeature Standalone
+  m_EditorClassIdentifier: Unity.XR.AndroidOpenXR::UnityEngine.XR.OpenXR.Features.Android.AndroidXRSupportFeature
+  m_enabled: 0
+  nameUi: Android XR Support
+  version: 1.0.0
+  featureIdInternal: com.unity.openxr.feature.androidxr-support
+  openxrExtensionStrings: 
+  company: Unity Technologies
+  priority: 0
+  targetOpenXRApiVersion: 
+  required: 0
+  customRuntimeLoaderName: 
+  optionalFeatures: []
+  symmetricProjection: 0
+  optimizeBufferDiscards: 1
+  multiviewRenderRegionsOptimizationMode: 0
+--- !u!114 &7939238618776229243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90ae1e8c3c7a542bba339faf2e771c5a, type: 3}
+  m_Name: AndroidXRSupportFeature Android
   m_EditorClassIdentifier: Unity.XR.AndroidOpenXR::UnityEngine.XR.OpenXR.Features.Android.AndroidXRSupportFeature
   m_enabled: 0
   nameUi: Android XR Support
