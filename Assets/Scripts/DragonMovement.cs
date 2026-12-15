@@ -6,7 +6,7 @@ public class DragonMovement : MonoBehaviour
 
     [Space]
 
-    public float speed = 1;
+    public float speed;
     public float playerDetectionRange;
     public float rotationSpeed;
 
@@ -28,9 +28,9 @@ public class DragonMovement : MonoBehaviour
 
         player = Camera.main;
 
-        if (transform.position.y != 0.05 && isFlying == false)
+        if (transform.position.y != 0.5f && isFlying == false)
         {
-            transform.position = new Vector3(transform.position.x, 0.05f, transform.position.y);
+            transform.position = new Vector3(transform.position.x, 0.5f, transform.position.z);
         }
     }
 
@@ -67,7 +67,7 @@ public class DragonMovement : MonoBehaviour
         {
             if (isSprinting)
             {
-                speed = 2;
+                speed = 1;
 
                 transform.position = Vector3.MoveTowards(
                     transform.position,
@@ -91,7 +91,7 @@ public class DragonMovement : MonoBehaviour
                 {
                     isSprinting = false;
 
-                    speed = 2;
+                    speed = 0.5f;
                 }
             }
         }
@@ -108,37 +108,53 @@ public class DragonMovement : MonoBehaviour
     {
         if (!isSprinting)
         {
-            if (Random.Range(0, 2) == 1)
-            {
-                isFlying = true;
-            }
-            else
-            {
-                isFlying = false;
-            }
+            isFlying = Random.Range(0, 2) == 1;
 
-            Vector3 halfSize = spawnArea.lossyScale / 2f;
+            BoxCollider area = spawnArea.GetComponent<BoxCollider>();
 
-            Vector3 randomPosition = new Vector3(
+            Vector3 halfSize = area.size / 2f;
+
+            // Random X en Z binnen de spawn area
+            Vector3 localPosition = new Vector3(
                 Random.Range(-halfSize.x, halfSize.x),
-                isFlying ? spawnArea.transform.position.y + 3.05f : spawnArea.transform.position.y + 1.05f,
+                0,
                 Random.Range(-halfSize.z, halfSize.z)
             );
 
-            targetPosition = spawnArea.position + randomPosition;
+            // Omzetten naar world position
+            Vector3 worldPosition = spawnArea.TransformPoint(
+                area.center + localPosition
+            );
 
             targetPosition = new Vector3(
-                (float)System.Math.Round(targetPosition.x, 2),
-                (float)System.Math.Round(targetPosition.y, 2),
-                (float)System.Math.Round(targetPosition.z, 2)
+                worldPosition.x,
+                spawnArea.position.y + (isFlying ? 3.05f : 1.05f),
+                worldPosition.z
             );
         }
         else
         {
-            if (isSprinting)
-            {
-                sprintTargetPosition = transform.position + sprintDirection * 10f;
-            }
+            Vector3 desiredPosition = transform.position + sprintDirection * 10f;
+
+            BoxCollider area = spawnArea.GetComponent<BoxCollider>();
+
+            Vector3 localPosition = spawnArea.InverseTransformPoint(desiredPosition);
+
+            Vector3 halfSize = area.size / 2f;
+
+            localPosition.x = Mathf.Clamp(
+                localPosition.x,
+                area.center.x - halfSize.x,
+                area.center.x + halfSize.x
+            );
+
+            localPosition.z = Mathf.Clamp(
+                localPosition.z,
+                area.center.z - halfSize.z,
+                area.center.z + halfSize.z
+            );
+
+            sprintTargetPosition = spawnArea.TransformPoint(localPosition);
         }
     }
 
