@@ -581,6 +581,7 @@ MonoBehaviour:
   - {fileID: 8521208344290007131, guid: 13dc293cbfd68ae499d286cf38adb77c, type: 3}
   - {fileID: 6374328264421053126, guid: 0657802c567670547a999f3f50023dd1, type: 3}
   - {fileID: 1987384289820794865, guid: a3f5910c69fcbd14a91ad04a397dc1ce, type: 3}
+  - {fileID: 1563791650376234645, guid: bf9908fbf257d8d4e879c67cc3a015b5, type: 3}
   spawnPlaces:
   - {fileID: 57730817}
   - {fileID: 1989497410}
