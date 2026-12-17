@@ -4086,7 +4086,7 @@ MonoBehaviour:
   backSocketTransform: {fileID: 625626038}
   handle1: {fileID: 61815606}
   handle2: {fileID: 940087030}
-  twoHandMidpointBlend: 0.5
+  crossbow: {fileID: 2125317303}
   inRighthand: 0
   inLefthand: 0
   isTwoHanded: 0

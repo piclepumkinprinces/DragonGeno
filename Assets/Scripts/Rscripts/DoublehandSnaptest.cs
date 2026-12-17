@@ -17,12 +17,9 @@ public class DoublehandSnaptest : MonoBehaviour
     public Transform backSocketTransform;
 
     [Header("Two-Hand Crossbow Handles")]
-    public Transform handle1; // First hand grip on crossbow
-    public Transform handle2; // Second hand / foregrip on crossbow
-
-    [Header("Two-Hand Blend (0 = handle1, 0.5 = exact middle, 1 = handle2)")]
-    [Range(0f, 1f)]
-    public float twoHandMidpointBlend = 0.5f;
+    public Transform handle1;
+    public Transform handle2;
+    public Transform crossbow;
 
     [Header("Hand State")]
     public bool inRighthand;
@@ -32,6 +29,14 @@ public class DoublehandSnaptest : MonoBehaviour
     private Transform primaryHandHandle;
     private Transform firstHandInteractorTransform;
     private Transform secondHandInteractorTransform;
+
+    void Awake()
+    {
+        if (crossbow == null)
+        {
+            crossbow = transform;
+        }
+    }
 
     void Start()
     {
@@ -88,7 +93,7 @@ public class DoublehandSnaptest : MonoBehaviour
         if (isTwoHanded && handle1 != null && handle2 != null &&
             firstHandInteractorTransform != null && secondHandInteractorTransform != null)
         {
-            ApplyTwoHandMidpointAndAim();
+            ApplyTwoHandSnap();
         }
         else if (primaryHandHandle != null)
         {
@@ -115,48 +120,21 @@ public class DoublehandSnaptest : MonoBehaviour
         rb.isKinematic = true;
         rb.useGravity = false;
 
-        // Keep collider enabled so the second hand can always select the crossbow
         if (boxCollider != null) boxCollider.enabled = true;
     }
 
-    private void ApplyTwoHandMidpointAndAim()
+    private void ApplyTwoHandSnap()
     {
-        // Unparent while positioning in world space from both hands
         transform.SetParent(null);
 
-        Vector3 handPos1 = firstHandInteractorTransform.position;
-        Vector3 handPos2 = secondHandInteractorTransform.position;
+        // Move handle1 and handle2 to the two grabbing hands so handle1->handle2 matches hand1->hand2
+        Vector3 offsetFromHandle1 = handle2.position - handle1.position;
+        handle1.position = firstHandInteractorTransform.position;
+        handle2.position = handle1.position + offsetFromHandle1;
 
-        // Desired world position between the two hands
-        Vector3 desiredPivotWorldPos = Vector3.Lerp(handPos1, handPos2, twoHandMidpointBlend);
-
-        // Direction from hand 1 to hand 2 gives the two-handed aim line
-        Vector3 aimDir = handPos2 - handPos1;
-        if (aimDir.sqrMagnitude < 0.0001f)
-        {
-            aimDir = firstHandInteractorTransform.forward;
-        }
-        aimDir.Normalize();
-
-        // Vector from handle1 to handle2 in the crossbow's local space
-        Vector3 localHandleDelta = handle2.localPosition - handle1.localPosition;
-        if (localHandleDelta.sqrMagnitude < 0.0001f)
-        {
-            localHandleDelta = Vector3.forward;
-        }
-
-        // Rotate crossbow so its handle1->handle2 axis aligns with hand1->hand2
-        Quaternion aimRotation = Quaternion.FromToRotation(localHandleDelta.normalized, aimDir);
-
-        // Blend roll/twist with the primary hand so the crossbow doesn't spin unexpectedly
-        Vector3 primaryUp = firstHandInteractorTransform.up;
-        Quaternion twistAlign = Quaternion.LookRotation(aimDir, primaryUp);
-        transform.rotation = Quaternion.Slerp(aimRotation, twistAlign, 0.35f);
-
-        // Place the blended point between handle1 and handle2 at desiredPivotWorldPos
-        Vector3 localBlendedHandlePos = Vector3.Lerp(handle1.localPosition, handle2.localPosition, twoHandMidpointBlend);
-        Vector3 worldBlendedHandleOffset = transform.TransformVector(localBlendedHandlePos);
-        transform.position = desiredPivotWorldPos - worldBlendedHandleOffset;
+        handle1.LookAt(handle2);
+        crossbow.position = (handle1.position + handle2.position) / 2.0f;
+        crossbow.forward = (handle2.position - handle1.position).normalized;
     }
 
     private void ApplySnap(Transform targetParent, Vector3 posOffset, Vector3 rotOffset)
