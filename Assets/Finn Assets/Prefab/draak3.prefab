@@ -75,6 +75,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 624b30eb3bf52864db0f358830703308, type: 3}
       insertIndex: -1
       addedObject: {fileID: -2524608706165861731}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 624b30eb3bf52864db0f358830703308, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1649930568114097107}
   m_SourcePrefab: {fileID: 100100000, guid: 624b30eb3bf52864db0f358830703308, type: 3}
 --- !u!4 &198295397109492595 stripped
 Transform:
@@ -309,3 +312,15 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
+--- !u!114 &-1649930568114097107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987384289820794865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5763a0a8b7b9e334eb5517b42a982e9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiscoverDragonLogic
